@@ -25,7 +25,7 @@
     <!-- 相关推荐 -->
     <div>
       <div style="font-weight: bold ; font-size: 14px; padding: 0 20px;">相关推荐</div>
-      <div v-for="item in news.related" :key="item.id" class="related-item">
+      <div v-for="item in news.relatedNews" :key="item.id" class="related-item">
         <div class="related-image">
           <img :src="item.image" alt="相关图片">
         </div>
@@ -77,9 +77,7 @@ const news = ref({
   ],
 })
 const getNewsDetail = async () => {
-  const res = await getNewsDetailApi({
-    id: route.params.id
-  })
+  const res = await getNewsDetailApi(route.params.id)
   if (res.code === 200) {
     news.value = res.data
   }
