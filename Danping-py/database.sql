@@ -1,3 +1,4 @@
+-- 资讯
 CREATE TABLE `news` (
   `id` BIGINT UNSIGNED NOT NULL AUTO_INCREMENT COMMENT '新闻主键ID',
   `title` VARCHAR(13) NOT NULL COMMENT '新闻标题',
@@ -48,3 +49,18 @@ VALUES
 (26,'贺岁喜剧电影正式开机','多位喜剧大咖，家庭爆笑温情故事','贺岁档','其他',301258,'https://picsum.photos/id/209/500/375','返乡过年家庭趣事，密集笑点搭配温暖内核。','2023-08-26 15:44:00','2023-08-26 15:44:00'),
 (27,'影视行业纪实纪录片','跟拍剧组全年，曝光幕后真实日常','纪实台','其他',87542,'https://picsum.photos/id/135/500/375','记录演员、场务、导演全年拍摄辛酸点滴。','2023-08-27 11:33:00','2023-08-27 11:33:00'),
 (28,'悬疑迷你短剧上新','多桩连环谜案，层层反转剧情紧凑','短剧场','other',178236,'https://picsum.photos/id/136/500/375','单元式悬疑案件，每集埋线索，结局多重反转。','2023-08-28 10:12:00','2023-08-28 10:12:00');
+
+-- 用户
+CREATE TABLE `user` (
+  `id` INT UNSIGNED NOT NULL AUTO_INCREMENT COMMENT '用户主键ID',
+  `username` VARCHAR(32) NOT NULL COMMENT '登录用户名，唯一',
+  `password` VARCHAR(128) NOT NULL COMMENT '加密后的用户密码',
+  `nickname` VARCHAR(32) NOT NULL DEFAULT '' COMMENT '用户昵称',
+  `gender` TINYINT NOT NULL DEFAULT 0 COMMENT '性别：0未知 1男 2女',
+  `bio` VARCHAR(255) NOT NULL DEFAULT '' COMMENT '个人简介',
+  `avatar` VARCHAR(500) NOT NULL DEFAULT '' COMMENT '头像图片链接',
+  `createTime` DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP COMMENT '创建时间',
+  `updateTime` DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP COMMENT '修改时间',
+  PRIMARY KEY (`id`),
+  UNIQUE INDEX `idx_username` (`username`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COMMENT='用户信息表';

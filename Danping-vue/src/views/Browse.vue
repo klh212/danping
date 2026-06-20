@@ -16,8 +16,8 @@
         <!-- 资讯卡片 -->
         <div class="news-card" @click="handleClick(item)" v-for="item in newsList" :key="item.id">
                 <div class="news-content">
-                <h2>{{ item.title }}</h2>
-                <p>{{ item.description }}</p>
+                <h3>{{ item.title }}</h3>
+                <p style="font-size: 14px;">{{item.description }}</p>
                 <div class="meta">
                     <span>{{ item.publisher }}</span>
                     <span>{{ item.readCount }} 阅读量</span>
@@ -40,64 +40,7 @@ import { useRoute, useRouter } from 'vue-router'
 const route = useRoute()
 const router = useRouter()  
     // 6条新闻
-    const newsList = ref([
-        {
-            id: 1,
-            title: "新闻标题",
-            description: "新闻内容",
-            publisher: "发布者",
-            readCount: 123456,
-            image: "https://img2.baidu.com/it/u=3422222222,2822222222&fm=253&fmt=auto&app=138&f=JPEG?w=500&h=375&.jpg",
-        },
-        {
-            id: 2,
-            title: "新闻标题",
-            description: "新闻内容",
-            publisher: "发布者",
-            readCount: 123456,
-            image: "https://img2.baidu.com/it/u=3422222222,2822222222&fm=253&fmt=auto&app=138&f=JPEG?w=500&h=375&.jpg",
-        },
-        {
-            id: 3,
-            title: "新闻标题",
-            description: "新闻内容",
-            publisher: "发布者",
-            readCount: 123456,
-            image: "https://img2.baidu.com/it/u=3422222222,2822222222&fm=253&fmt=auto&app=138&f=JPEG?w=500&h=375&.jpg",
-        },
-        {
-            id: 4,
-            title: "新闻标题",
-            description: "新闻内容",
-            publisher: "发布者",
-            readCount: 123456,
-            image: "https://img2.baidu.com/it/u=3422222222,2822222222&fm=253&fmt=auto&app=138&f=JPEG?w=500&h=375&.jpg",
-        },
-        {
-            id: 5,
-            title: "新闻标题",
-            description: "新闻内容",
-            publisher: "发布者",
-            readCount: 123456,
-            image: "https://img2.baidu.com/it/u=3422222222,2822222222&fm=253&fmt=auto&app=138&f=JPEG?w=500&h=375&.jpg",
-        },
-        {
-            id: 6,
-            title: "新闻标题",
-            description: "新闻内容",
-            publisher: "发布者",
-            readCount: 123456,
-            image: "https://img2.baidu.com/it/u=3422222222,2822222222&fm=253&fmt=auto&app=138&f=JPEG?w=500&h=375&.jpg",
-        },
-        {
-            id: 7,
-            title: "新闻标题",
-            description: "新闻内容",
-            publisher: "发布者",
-            readCount: 123456,
-            image: "https://img2.baidu.com/it/u=3422222222,2822222222&fm=253&fmt=auto&app=138&f=JPEG?w=500&h=375&.jpg",
-        },
-    ]);
+    const newsList = ref([]);
     // 当前页码
     const pageNum = ref(1)
     // 每页条数
@@ -106,6 +49,7 @@ const router = useRouter()
     const loading = ref(false)
     // 是否还有下一页
     const hasMore = ref(true)
+    const currentCategory = ref("全部")
 
     const handleClick = (item) => {
         router.push({
@@ -113,75 +57,72 @@ const router = useRouter()
         })
     }
     //获取新闻列表
-    const getNewsList = async (e, isReset = false) => {
-        if (loading.value) return
-        // 没有更多数据直接返回
-        if (!hasMore.value && !isReset) return
-        loading.value = true
-        let category = "全部";
-        if (e) {
-            category = e.target.textContent.trim();
-            console.log(category);
-            pageNum.value = 1
-            newsList.value = []
-            hasMore.value = true
+    const getNewsList = async (isReset = false) => {
+    if (loading.value) return
+    if (!hasMore.value && !isReset) return
+    loading.value = true
+
+    // 统一用全局保存的分类
+    const params = {
+        category: currentCategory.value,
+        pageNum: pageNum.value,
+        pageSize: pageSize.value,
+    }
+    try {
+        const res = await getNewsListApi(params);
+        hasMore.value = res.data.hasMore
+        if (isReset) {
+        newsList.value = res.data.list
+        } else {
+        newsList.value.push(...res.data.list)
         }
-        const params = {
-            category: category,
-            pageNum: pageNum.value,
-            pageSize: pageSize.value,
-        }
-        try {
-            const res = await getNewsListApi(params);
-            // 判断是否无更多数据（返回条数小于每页数量）
-            if (res.data.length < pageSize.value) {
-                hasMore.value = false
-            }
-            if (isReset || pageNum.value === 1) {
-                // 第一页/切换分类，覆盖
-                newsList.value = res.data
-            } else {
-                // 滚动加载下一页，追加数据
-                newsList.value.push(...res.data)
-            }
-        } catch (err) {
-            console.error("加载新闻失败", err)
-        } finally {
-            loading.value = false
-            
-        }
+    } catch (err) {
+        console.error("加载新闻失败", err)
+    } finally {
+        loading.value = false
+    }
     }
 
+
    onMounted(() => {
-    getNewsList()
-    const categoryItem = document.querySelector(".category");
-    const categoryItemSpan = document.querySelector(".category-item");
-    categoryItem.addEventListener("click", (e) => {
-        if(e.target.tagName === "SPAN"){
-            const activeSpan = document.querySelector(".active");
-            if(activeSpan){
-                activeSpan.classList.remove("active");
-            }
-            e.target.classList.add("active");
-            categoryItemSpan.style.transform = `translateX(${e.target.offsetLeft-20}px)`;
-            getNewsList(e, true)
-        }   
+  // 初始化加载全部
+  getNewsList(true)
+
+  const categoryWrap = document.querySelector(".category");
+  const line = document.querySelector(".category-item");
+  categoryWrap.addEventListener("click", (e) => {
+    if(e.target.tagName !== "SPAN") return
+    const text = e.target.textContent.trim()
+    // 更新全局选中分类
+    currentCategory.value = text
+
+    // 切换激活样式
+    document.querySelector(".active")?.classList.remove("active")
+    e.target.classList.add("active")
+    line.style.transform = `translateX(${e.target.offsetLeft-20}px)`
+
+    // 切换分类重置分页
+    pageNum.value = 1
+    hasMore.value = true
+    getNewsList(true)
     });
 
+    // 滚动加载
     const contentBox = document.querySelector(".content")
     let scrollTimer = null
     contentBox.addEventListener("scroll", () => {
-        if (scrollTimer) clearTimeout(scrollTimer)
+        clearTimeout(scrollTimer)
         scrollTimer = setTimeout(() => {
-            const { scrollTop, scrollHeight, clientHeight } = contentBox
-            const isBottom = scrollTop + clientHeight >= scrollHeight - 50
-            if (isBottom && hasMore.value && !loading.value) {
-                pageNum.value += 1
-                getNewsList()
-            }
+        const { scrollTop, scrollHeight, clientHeight } = contentBox
+        const isBottom = scrollTop + clientHeight >= scrollHeight - 50
+        if (isBottom && hasMore.value && !loading.value) {
+            pageNum.value += 1
+            // 滚动加载
+            getNewsList()
+        }
         }, 100)
     })
-})
+    })
 </script>
 
 <style scoped>

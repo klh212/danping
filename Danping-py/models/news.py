@@ -1,24 +1,8 @@
-from datetime import datetime
-from sqlalchemy import DateTime, Index
-from sqlalchemy.orm import DeclarativeBase,Mapped,mapped_column
+from sqlalchemy import Index
+from sqlalchemy.orm import Mapped,mapped_column
 from sqlalchemy import Integer, String, Text
+from models.Base import Base
 
-
-class Base(DeclarativeBase):
-    create_time: Mapped[datetime] = mapped_column(
-        DateTime,
-        name="createTime",
-        default=lambda: datetime.now(),
-        comment="创建时间"
-
-    )
-    update_time: Mapped[datetime] = mapped_column(
-        DateTime,
-        name="updateTime",
-        default=lambda: datetime.now(),
-        onupdate=lambda: datetime.now(),
-        comment="更新时间"
-    )
 
 class News(Base):
     __tablename__ = "news"
