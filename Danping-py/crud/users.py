@@ -20,3 +20,9 @@ async def create_user(username: str, password: str, db: AsyncSession):
     await db.refresh(user)
     await db.commit()
     return user
+
+#根据用户id查用户数据
+async def get_user_by_id(user_id: int, db: AsyncSession):
+    stmt = select(User).where(User.id == user_id)
+    result = await db.execute(stmt)
+    return result.scalar_one_or_none()
