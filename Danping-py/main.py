@@ -1,6 +1,6 @@
-def main():
-    print("Hello from danping-py!")
+from fastapi import FastAPI
+from routers import news
 
+app = FastAPI()
 
-if __name__ == "__main__":
-    main()
+app.include_router(news.router)

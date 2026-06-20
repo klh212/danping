@@ -15,7 +15,7 @@
     <div class="footer-item" :class="{'active': $route.path === '/service'}">
       <router-link to="/service">
         <svg t="1781914126032" class="icon" viewBox="0 0 1024 1024" version="1.1" xmlns="http://www.w3.org/2000/svg" p-id="1825" width="40" height="40"><path d="M208 552h48v-88c0-141.2 114.8-256 256-256s256 114.8 256 256v88h48v-88c0-167.6-136.4-304-304-304s-304 136.4-304 304v88z" p-id="1826"></path><path d="M168 496m48 0l40 0q48 0 48 48l0 112q0 48-48 48l-40 0q-48 0-48-48l0-112q0-48 48-48Z" p-id="1827"></path><path d="M720 496m48 0l40 0q48 0 48 48l0 112q0 48-48 48l-40 0q-48 0-48-48l0-112q0-48 48-48Z" p-id="1828"></path><path d="M480.8 793.2l-97.6-97.6 33.6-34 62.8 62.4 134-157.6 36.8 31.2-169.6 195.6z" p-id="1829"></path></svg>
-        <span>客服</span>
+        <span>AI客服</span>
       </router-link>
     </div>
     <div class="footer-item" :class="{'active': $route.path === '/profile'}">
@@ -58,7 +58,7 @@ svg {
   position: absolute;
   top: 35px;
   left: 50%;
-  font-size: 14px;
+  font-size: 12px;
   transform: translate(-50%, -50%);
 }
 .active span{

@@ -47,7 +47,7 @@ const router = useRouter()
 
 const news = ref({
   id: 1,
-  title: "新闻标题",
+  title: "新闻标题不俗安抚丢的大和发",
   content: "你现在路由只有 / 嵌套 /browse，缺少 /browse/detail/:id 动态子路由，即使 id 正常也会报 404 警告",
   publisher: "发布者",
   readCount: 123456,
