@@ -92,7 +92,7 @@ const goToSettings = () => {
 
 .user-card {
   margin: 15px;
-  background: linear-gradient(135deg, #4a90d9 0%, #357abd 100%);
+  background: #3ccc7a;
   border-radius: 12px;
   padding: 20px;
   display: flex;

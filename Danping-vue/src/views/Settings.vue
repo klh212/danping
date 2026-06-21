@@ -188,8 +188,10 @@ const savePassword = async () => {
   try {
     const res = await changePassword({ oldPassword: oldPassword.value, newPassword: newPassword.value })
     if (res.code === 200) {
-      ElMessage.success("密码修改成功")
+      ElMessage.success("密码修改成功，请重新登录")
       closePasswordModal()
+      authStore.logout()
+      router.push('/login')
     } else {
       ElMessage.error(res.msg || "密码修改失败")
     }

@@ -71,7 +71,7 @@ const handleLogin = async () => {
       ElMessage.error(response.msg || '登录失败')
     }
   } catch (error) {
-    ElMessage.error('网络错误，请稍后重试')
+    console.error(error)
   }
 }
 </script>

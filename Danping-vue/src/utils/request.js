@@ -1,5 +1,6 @@
 import axios from 'axios'
 import 'element-plus/dist/index.css'
+import { ElMessage } from 'element-plus'
 
 const request = axios.create({
   baseURL: import.meta.env.VITE_API_BASE_URL || '/api',
@@ -22,9 +23,13 @@ request.interceptors.request.use(
 request.interceptors.response.use(
   (response) => {
     const res = response.data
+    if (res.code == 401) {
+      ElMessage.error(res.msg || '未授权，请重新登录')
+      return Promise.reject(new Error(res.msg || '未授权，请重新登录'))
+    }
     if (res.code !== 200 && res.code !== 0) {
-      ElMessage.error(res.message || '请求失败')
-      return Promise.reject(new Error(res.message || '请求失败'))
+      ElMessage.error(res.msg || '请求失败')
+      return Promise.reject(new Error(res.msg || '请求失败'))
     }
     return res
   },
