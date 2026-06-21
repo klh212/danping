@@ -5,7 +5,7 @@ from sqlalchemy.ext.asyncio import AsyncSession
 from common.deps import get_current_user
 from common.response import success, fail
 from config.db_config import get_db
-from crud.favorite import get_favorite_status, add_favorite
+from crud.favorite import get_favorite_status, add_favorite, remove_favorite, get_user_favorites
 from models.users import User
 
 router = APIRouter(prefix='/favorite',tags=["favorite"])
@@ -38,3 +38,37 @@ async def add_user_favorite(
     """
     result = await add_favorite(user.id, newsId, db)
     return success(data=result, msg="收藏成功")
+
+
+@router.delete("/remove")
+async def remove_user_favorite(
+    newsId: int = Query(..., alias="newsId"),
+    db: AsyncSession = Depends(get_db),
+    user: User = Depends(get_current_user)
+):
+    """
+    取消收藏
+    :param newsId: 新闻ID
+    :return: 是否取消成功
+    """
+    result = await remove_favorite(user.id, newsId, db)
+    if not result:
+        return fail(400, "未收藏该新闻")
+    return success(data=None, msg="取消收藏成功")
+
+
+@router.get("/list")
+async def get_favorite_list(
+    page: int = Query(1, ge=1),
+    pageSize: int = Query(10, ge=1, le=100),
+    db: AsyncSession = Depends(get_db),
+    user: User = Depends(get_current_user)
+):
+    """
+    获取收藏列表
+    :param page: 页码，默认为1
+    :param pageSize: 每页条数，默认为10，最大值为100
+    :return: 收藏列表
+    """
+    result = await get_user_favorites(user.id, page, pageSize, db)
+    return success(data=result, msg="success")

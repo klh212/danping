@@ -39,7 +39,7 @@
 </template>
 <script setup>
 import { getNewsDetail as getNewsDetailApi } from '@/api/news'
-import { checkFavorite, addFavorite } from '@/api/favorite'
+import { checkFavorite, addFavorite, removeFavorite } from '@/api/favorite'
 import { onMounted, ref } from 'vue'
 import { ElMessage } from 'element-plus'
 import { useRoute, useRouter } from 'vue-router'
@@ -70,8 +70,17 @@ const checkFavoriteStatus = async () => {
 
 const handleFavorite = async () => {
   if (isFavorited.value) {
-    ElMessage.info('已取消收藏')
-    isFavorited.value = false
+    try {
+      const res = await removeFavorite(route.params.id)
+      if (res.code === 200) {
+        isFavorited.value = false
+        ElMessage.success('取消收藏成功')
+      } else {
+        ElMessage.error(res.msg || '取消收藏失败')
+      }
+    } catch (error) {
+      ElMessage.error('取消收藏失败')
+    }
   } else {
     try {
       const res = await addFavorite(route.params.id)

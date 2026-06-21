@@ -27,7 +27,7 @@
                     <div class="fav-content">
                         <h3>{{ item.title }}</h3>
                         <p class="publisher">{{ item.publisher }} {{ item.publishTime }}</p>
-                        <p class="collect-time">收藏时间: {{ item.collectTime }}</p>
+                        <p class="collect-time">收藏时间: {{ item.favoriteTime }}</p>
                     </div>
                     <span @click="removeFavorite(item.id)" class="remove-btn">
                         <svg viewBox="0 0 24 24" width="20" height="20">
@@ -45,6 +45,7 @@
 import { ref, onMounted } from 'vue'
 import { useRouter } from 'vue-router'
 import { ElMessage } from 'element-plus'
+import { getFavoriteList, removeFavorite as removeFavoriteApi } from '@/api/favorite'
 
 const router = useRouter()
 const favoritesList = ref([])
@@ -53,23 +54,51 @@ const goBack = () => {
     router.back()
 }
 
-const clearAll = () => {
-    localStorage.removeItem('favorites')
-    favoritesList.value = []
-    ElMessage.success('已清空所有收藏')
+const clearAll = async () => {
+    if (favoritesList.value.length === 0) {
+        ElMessage.info('暂无收藏')
+        return
+    }
+    try {
+        for (const item of favoritesList.value) {
+            await removeFavoriteApi(item.id)
+        }
+        favoritesList.value = []
+        ElMessage.success('已清空所有收藏')
+    } catch (error) {
+        ElMessage.error('清空失败')
+    }
 }
 
-const removeFavorite = (id) => {
-    favoritesList.value = favoritesList.value.filter(item => item.id !== id)
-    localStorage.setItem('favorites', JSON.stringify(favoritesList.value))
-    ElMessage.success('已取消收藏')
+const loadFavorites = async () => {
+    try {
+        const res = await getFavoriteList(1, 100)
+        if (res.code === 200) {
+            favoritesList.value = res.data.list
+        } else {
+            ElMessage.error(res.msg || '获取收藏列表失败')
+        }
+    } catch (error) {
+        ElMessage.error('获取收藏列表失败')
+    }
+}
+
+const removeFavorite = async (id) => {
+    try {
+        const res = await removeFavoriteApi(id)
+        if (res.code === 200) {
+            favoritesList.value = favoritesList.value.filter(item => item.id !== id)
+            ElMessage.success('已取消收藏')
+        } else {
+            ElMessage.error(res.msg || '取消收藏失败')
+        }
+    } catch (error) {
+        ElMessage.error('取消收藏失败')
+    }
 }
 
 onMounted(() => {
-    const saved = localStorage.getItem('favorites')
-    if (saved) {
-        favoritesList.value = JSON.parse(saved)
-    }
+    loadFavorites()
 })
 </script>
 

@@ -19,3 +19,24 @@ export const addFavorite = (newsId) => {
     },
   })
 }
+
+export const removeFavorite = (newsId) => {
+  return request({
+    url: '/favorite/remove',
+    method: 'delete',
+    params: {
+      newsId: newsId
+    },
+  })
+}
+
+export const getFavoriteList = (page = 1, pageSize = 10) => {
+  return request({
+    url: '/favorite/list',
+    method: 'get',
+    params: {
+      page,
+      pageSize
+    },
+  })
+}
