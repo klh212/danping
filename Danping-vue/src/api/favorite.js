@@ -40,3 +40,10 @@ export const getFavoriteList = (page = 1, pageSize = 10) => {
     },
   })
 }
+
+export const clearAllFavorites = () => {
+  return request({
+    url: '/favorite/clear',
+    method: 'delete',
+  })
+}

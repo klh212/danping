@@ -5,7 +5,7 @@ from sqlalchemy.ext.asyncio import AsyncSession
 from common.deps import get_current_user
 from common.response import success, fail
 from config.db_config import get_db
-from crud.favorite import get_favorite_status, add_favorite, remove_favorite, get_user_favorites
+from crud.favorite import get_favorite_status, add_favorite, remove_favorite, get_user_favorites, clear_all_favorites
 from models.users import User
 
 router = APIRouter(prefix='/favorite',tags=["favorite"])
@@ -72,3 +72,16 @@ async def get_favorite_list(
     """
     result = await get_user_favorites(user.id, page, pageSize, db)
     return success(data=result, msg="success")
+
+
+@router.delete("/clear")
+async def clear_all_user_favorites(
+    db: AsyncSession = Depends(get_db),
+    user: User = Depends(get_current_user)
+):
+    """
+    清空所有收藏
+    :return: 删除的记录数
+    """
+    count = await clear_all_favorites(user.id, db)
+    return success(data=None, msg=f"成功删除{count}条收藏记录")

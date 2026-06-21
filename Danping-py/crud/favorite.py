@@ -1,4 +1,4 @@
-from sqlalchemy import select
+from sqlalchemy import select, delete
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from models.favorite import Favorite
@@ -37,6 +37,14 @@ async def remove_favorite(user_id: int, news_id: int, db: AsyncSession):
         await db.commit()
         return True
     return False
+
+
+# 清空所有收藏
+async def clear_all_favorites(user_id: int, db: AsyncSession):
+    stmt = delete(Favorite).where(Favorite.user_id == user_id)
+    result = await db.execute(stmt)
+    await db.commit()
+    return result.rowcount
 
 
 # 获取收藏列表

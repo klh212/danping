@@ -20,7 +20,7 @@
 
             <!-- 收藏卡片列表 -->
             <div v-else>
-                <div class="fav-card" v-for="item in favoritesList" :key="item.id">
+                <div class="fav-card" v-for="item in favoritesList" :key="item.id" @click="goToDetail(item.id)">
                     <div class="fav-image">
                         <img :src="item.image" alt="">
                     </div>
@@ -29,7 +29,7 @@
                         <p class="publisher">{{ item.publisher }} {{ item.publishTime }}</p>
                         <p class="collect-time">收藏时间: {{ item.favoriteTime }}</p>
                     </div>
-                    <span @click="removeFavorite(item.id)" class="remove-btn">
+                    <span @click.stop="removeFavorite(item.id)" class="remove-btn">
                         <svg viewBox="0 0 24 24" width="20" height="20">
                             <circle cx="12" cy="12" r="10" fill="#ff4d4f"/>
                             <path fill="white" d="M15 9l-6 6M9 9l6 6"/>
@@ -44,8 +44,8 @@
 <script setup>
 import { ref, onMounted } from 'vue'
 import { useRouter } from 'vue-router'
-import { ElMessage } from 'element-plus'
-import { getFavoriteList, removeFavorite as removeFavoriteApi } from '@/api/favorite'
+import { ElMessage, ElMessageBox } from 'element-plus'
+import { getFavoriteList, removeFavorite as removeFavoriteApi, clearAllFavorites } from '@/api/favorite'
 
 const router = useRouter()
 const favoritesList = ref([])
@@ -54,19 +54,36 @@ const goBack = () => {
     router.back()
 }
 
+const goToDetail = (id) => {
+    router.push(`/detail/${id}`)
+}
+
 const clearAll = async () => {
     if (favoritesList.value.length === 0) {
         ElMessage.info('暂无收藏')
         return
     }
     try {
-        for (const item of favoritesList.value) {
-            await removeFavoriteApi(item.id)
+        await ElMessageBox.confirm(
+            '确定要清空所有收藏吗？',
+            '提示',
+            {
+                confirmButtonText: '确定',
+                cancelButtonText: '取消',
+                type: 'warning'
+            }
+        )
+        const res = await clearAllFavorites()
+        if (res.code === 200) {
+            favoritesList.value = []
+            ElMessage.success(res.msg || '已清空所有收藏')
+        } else {
+            ElMessage.error(res.msg || '清空失败')
         }
-        favoritesList.value = []
-        ElMessage.success('已清空所有收藏')
     } catch (error) {
-        ElMessage.error('清空失败')
+        if (error !== 'cancel') {
+            ElMessage.error('清空失败')
+        }
     }
 }
 
