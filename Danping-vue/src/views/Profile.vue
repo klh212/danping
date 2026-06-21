@@ -33,7 +33,7 @@
         <span>消息通知</span>
         <svg class="arrow" viewBox="0 0 24 24" width="20" height="20"><path fill="none" stroke="currentColor" stroke-width="2" d="M9 18l6-6-6-6"/></svg>
       </div>
-      <div class="menu-item">
+      <div class="menu-item" @click="goToSettings">
         <span>设置</span>
         <svg class="arrow" viewBox="0 0 24 24" width="20" height="20"><path fill="none" stroke="currentColor" stroke-width="2" d="M9 18l6-6-6-6"/></svg>
       </div>
@@ -60,6 +60,10 @@ const goToRegister = () => {
 const handleLogout = () => {
   authStore.logout()
   ElMessage.success('退出登录成功')
+}
+
+const goToSettings = () => {
+  router.push('/settings')
 }
 </script>
 

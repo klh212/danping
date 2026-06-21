@@ -15,3 +15,19 @@ export const login = (data) => {
     data,
   })
 }
+
+export const updateUserInfo = (data) => {
+  return request({
+    url: '/user/info',
+    method: 'put',
+    data,
+  })
+}
+
+export const changePassword = (data) => {
+  return request({
+    url: '/user/password',
+    method: 'put',
+    data,
+  })
+}
