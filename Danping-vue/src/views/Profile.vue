@@ -5,10 +5,12 @@
     </div>
     <div class="user-card">
       <div class="avatar">
-        <svg t="1781914057874" class="icon" viewBox="0 0 1024 1024" version="1.1" xmlns="http://www.w3.org/2000/svg" p-id="1670" width="80" height="80"><path d="M512 192a152 152 0 1 1 0 304 152 152 0 0 1 0-304z m0 48a104 104 0 1 0 0 208 104 104 0 0 0 0-208z" p-id="1671"></path><path d="M200 856c40-175.2 158.8-280 312-280s272 104.8 312 280h-49.6c-37.2-146.8-134.4-232-262.4-232s-225.2 85.2-262.4 232H200z" p-id="1672"></path></svg>
+        <img v-if="authStore.userInfo.avatar" :src="authStore.userInfo.avatar" alt="头像" class="avatar-img" />
+        <svg v-else t="1781914057874" class="icon" viewBox="0 0 1024 1024" version="1.1" xmlns="http://www.w3.org/2000/svg" p-id="1670" width="80" height="80"><path d="M512 192a152 152 0 1 1 0 304 152 152 0 0 1 0-304z m0 48a104 104 0 1 0 0 208 104 104 0 0 0 0-208z" p-id="1671"></path><path d="M200 856c40-175.2 158.8-280 312-280s272 104.8 312 280h-49.6c-37.2-146.8-134.4-232-262.4-232s-225.2 85.2-262.4 232H200z" p-id="1672"></path></svg>
       </div>
       <div class="user-info">
         <p class="username">{{ authStore.userInfo.username || '未登录' }}</p>
+        <p class="bio" v-if="authStore.userInfo.bio">{{ authStore.userInfo.bio }}</p>
         <div class="buttons" v-if="!authStore.isLoggedIn">
           <span class="btn-login" @click="goToLogin">去登录</span>
           <span class="btn-register" @click="goToRegister">去注册</span>
@@ -97,6 +99,13 @@ const handleLogout = () => {
   margin-right: 20px;
 }
 
+.avatar-img {
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
 .avatar svg {
   background-color: #ffffff;
   border-radius: 50%;
@@ -104,6 +113,7 @@ const handleLogout = () => {
 }
 
 .user-info {
+  
   flex: 1;
 }
 
@@ -111,7 +121,13 @@ const handleLogout = () => {
   color: #ffffff;
   font-size: 18px;
   font-weight: bold;
-  margin: 0 0 10px 0;
+  margin: 0 0 5px 10px;
+}
+
+.bio {
+  color: rgba(255, 255, 255, 0.8);
+  font-size: 12px;
+  margin: 0 0 10px 10px;
 }
 
 .buttons {

@@ -1,4 +1,4 @@
-import { defineStore } from 'pinia'
+﻿import { defineStore } from 'pinia'
 import { ref, computed } from 'vue'
 
 export const useAuthStore = defineStore('auth', () => {
@@ -30,3 +30,4 @@ export const useAuthStore = defineStore('auth', () => {
     login,
     logout
   }
+})

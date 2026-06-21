@@ -120,7 +120,7 @@ const router = useRouter()
             // 滚动加载
             getNewsList()
         }
-        }, 100)
+        }, 1000)
     })
     })
 </script>
