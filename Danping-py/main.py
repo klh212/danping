@@ -1,7 +1,7 @@
 from fastapi import FastAPI
 from routers import news, users, favorite, view_history
 from utils.register_exception import register_exception_handlers
-
+import config.logger_config
 app = FastAPI()
 
 register_exception_handlers(app)
