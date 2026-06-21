@@ -64,3 +64,14 @@ CREATE TABLE `user` (
   PRIMARY KEY (`id`),
   UNIQUE INDEX `idx_username` (`username`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COMMENT='用户信息表';
+
+-- 收藏表
+CREATE TABLE `favorite` (
+  `id` INT AUTO_INCREMENT NOT NULL COMMENT '收藏自增主键',
+  `user_id` INT NOT NULL COMMENT '收藏用户ID，关联user表',
+  `news_id` INT NOT NULL COMMENT '收藏影评/内容ID，关联news表',
+  `createTime` DATETIME DEFAULT CURRENT_TIMESTAMP COMMENT '收藏创建时间',
+  `updateTime` DATETIME DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP COMMENT '更新时间',
+  PRIMARY KEY (`id`),
+  UNIQUE KEY `uk_user_content` (`user_id`,`news_id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COMMENT='用户收藏表';

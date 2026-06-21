@@ -21,7 +21,7 @@
       </div>
     </div>
     <div class="menu-list">
-      <div class="menu-item">
+      <div class="menu-item" @click="goToFavorites">
         <span>我的收藏</span>
         <svg class="arrow" viewBox="0 0 24 24" width="20" height="20"><path fill="none" stroke="currentColor" stroke-width="2" d="M9 18l6-6-6-6"/></svg>
       </div>
@@ -64,6 +64,10 @@ const handleLogout = () => {
 
 const goToSettings = () => {
   router.push('/settings')
+}
+
+const goToFavorites = () => {
+  router.push('/favorites')
 }
 </script>
 

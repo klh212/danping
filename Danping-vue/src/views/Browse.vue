@@ -69,6 +69,8 @@ const router = useRouter()
         pageSize: pageSize.value,
     }
     try {
+        // 添加短暂延迟，确保loading状态能被渲染显示
+        await new Promise(resolve => setTimeout(resolve, 500))
         const res = await getNewsListApi(params);
         hasMore.value = res.data.hasMore
         if (isReset) {
@@ -84,7 +86,7 @@ const router = useRouter()
     }
 
 
-   onMounted(() => {
+onMounted(() => {
   // 初始化加载全部
   getNewsList(true)
 
@@ -120,7 +122,7 @@ const router = useRouter()
             // 滚动加载
             getNewsList()
         }
-        }, 1000)
+        }, 100)
     })
     })
 </script>

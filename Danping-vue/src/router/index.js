@@ -44,6 +44,11 @@ const routes = [
     name: 'Settings',
     component: () => import('@/views/Settings.vue'),
   },
+  {
+    path: '/favorites',
+    name: 'Favorites',
+    component: () => import('@/views/Favorites.vue'),
+  },
 ]
 
 const router = createRouter({

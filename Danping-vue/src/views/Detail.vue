@@ -6,7 +6,7 @@
     <div class="detail-title">
     <div style="font-weight: bold ; font-size: 24px;">{{ news.title }}</div>
     <!-- 收藏 -->
-    <button class="favorite-btn">
+    <button class="favorite-btn" :class="{ 'favorited': isFavorited }" @click="handleFavorite">
       <svg t="1781927201281" class="icon" viewBox="0 0 1024 1024" version="1.1" xmlns="http://www.w3.org/2000/svg" p-id="2570" width="40" height="40"><path d="M512 168l100 220 240 24-180 160 52 240-212-124-212 124 52-240-180-160 240-24 100-220z m0 121.6l-66.8 146.8-161.6 16.4 120.8 107.2-34.8 160.8 142.4-83.2 142.4 83.2-34.8-160.8 120.8-107.2-161.6-16.4L512 289.6z" p-id="2571"></path></svg>
     </button>
     </div>
@@ -39,54 +39,61 @@
 </template>
 <script setup>
 import { getNewsDetail as getNewsDetailApi } from '@/api/news'
+import { checkFavorite, addFavorite } from '@/api/favorite'
 import { onMounted, ref } from 'vue'
+import { ElMessage } from 'element-plus'
 import { useRoute, useRouter } from 'vue-router'
 
 const route = useRoute()
 const router = useRouter()
 
-const news = ref({
-  id: 1,
-  title: "新闻标题不俗安抚丢的大和发",
-  content: "你现在路由只有 / 嵌套 /browse，缺少 /browse/detail/:id 动态子路由，即使 id 正常也会报 404 警告",
-  publisher: "发布者",
-  readCount: 123456,
-  createTime: "2023-08-01 12:00:00",
-  image: "https://tse1-mm.cn.bing.net/th/id/OIP-C.3KopDx74i--DPsrU6q9oOAHaEJ?w=290&h=180&c=7&r=0&o=7&pid=1.7&rm=3",
-  related: [
-    {
-      id: 2,
-      title: "相关标题2",
-      image: "https://tse1-mm.cn.bing.net/th/id/OIP-C.3KopDx74i--DPsrU6q9oOAHaEJ?w=290&h=180&c=7&r=0&o=7&pid=1.7&rm=3",
-    },
-    {
-      id: 3,
-      title: "相关标题3",
-      image: "https://tse1-mm.cn.bing.net/th/id/OIP-C.3KopDx74i--DPsrU6q9oOAHaEJ?w=290&h=180&c=7&r=0&o=7&pid=1.7&rm=3",
-    },
-    {
-      id: 4,
-      title: "相关标题4",
-      image: "https://tse1-mm.cn.bing.net/th/id/OIP-C.3KopDx74i--DPsrU6q9oOAHaEJ?w=290&h=180&c=7&r=0&o=7&pid=1.7&rm=3",
-    },
-    {
-      id: 5,
-      title: "相关标题5",
-      image: "https://tse1-mm.cn.bing.net/th/id/OIP-C.3KopDx74i--DPsrU6q9oOAHaEJ?w=290&h=180&c=7&r=0&o=7&pid=1.7&rm=3",
-    },
-  ],
-})
+const isFavorited = ref(false)
+
+const news = ref({})
 const getNewsDetail = async () => {
   const res = await getNewsDetailApi(route.params.id)
   if (res.code === 200) {
     news.value = res.data
   }
 }
+
+const checkFavoriteStatus = async () => {
+  try {
+    const res = await checkFavorite(route.params.id)
+    if (res.code === 200) {
+      isFavorited.value = res.data
+    }
+  } catch (error) {
+    console.error('检查收藏状态失败', error)
+  }
+}
+
+const handleFavorite = async () => {
+  if (isFavorited.value) {
+    ElMessage.info('已取消收藏')
+    isFavorited.value = false
+  } else {
+    try {
+      const res = await addFavorite(route.params.id)
+      if (res.code === 200) {
+        isFavorited.value = true
+        ElMessage.success('收藏成功')
+      } else {
+        ElMessage.error(res.msg || '收藏失败')
+      }
+    } catch (error) {
+      ElMessage.error('收藏失败')
+    }
+  }
+}
+
 const handleBack = () => {
   router.back()
 }
+
 onMounted(() => {
   getNewsDetail()
+  checkFavoriteStatus()
 })
 </script>
 
@@ -142,6 +149,13 @@ onMounted(() => {
     border: 1px solid #ccc;
     border-radius: 50%;  /* 圆形 */
     background-color: #f5f5f5;
+  }
+  .favorite-btn.favorited {
+    border-color: #3ccc7a;
+    background-color: #3ccc7a;
+  }
+  .favorite-btn.favorited svg {
+    fill: #ffffff;
   }
   .detail-meta {
     display: flex;
