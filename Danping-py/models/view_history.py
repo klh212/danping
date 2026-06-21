@@ -1,6 +1,6 @@
 from sqlalchemy.orm import mapped_column, Mapped
 from sqlalchemy import Integer, UniqueConstraint
-from models.Base import Base
+from models.base import Base
 
 
 class ViewHistory(Base):

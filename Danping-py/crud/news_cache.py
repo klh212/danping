@@ -3,12 +3,12 @@ from sqlalchemy import select
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from cache.news_cache import get_cache_new_list, set_cache_news_list
-from models.Base import NewsItemBase
+from models.base import NewsItemBase
 from models.news import News
 
 # 获取资讯分页列表
 async def get_news_list(db: AsyncSession, category: str, offset: int, page_size: int):
-    cache_new_list =  get_cache_new_list(category,offset,page_size)
+    cache_new_list =  await get_cache_new_list(category,offset,page_size)
     if cache_new_list:
         return [News(**item) for item in cache_new_list]
 

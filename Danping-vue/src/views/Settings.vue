@@ -1,4 +1,4 @@
-﻿﻿<template>
+﻿﻿﻿﻿<template>
   <!-- 头部 -->
   <div class="header">设置</div>
   <span @click="goBack" class="back-btn">< 返回</span>

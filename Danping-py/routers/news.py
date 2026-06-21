@@ -3,7 +3,7 @@ from fastapi.params import Depends, Path
 from sqlalchemy.ext.asyncio import AsyncSession
 from common.response import success, fail
 from config.db_config import get_db
-from crud import news
+from crud import news, news_cache
 
 """
     影视资讯模块接口
@@ -19,7 +19,7 @@ async  def get_news(
         db: AsyncSession = Depends(get_db)
 ):
     offset = (pageNum -1 ) * page_size
-    new_list = await news.get_news_list(db,category,offset,page_size)
+    new_list = await news_cache.get_news_list(db,category,offset,page_size)
     total = await news.get_news_count(db,category)
     has_more = (offset + len(new_list)) < total
     page_data = {

@@ -1,7 +1,7 @@
 from sqlalchemy import Index
 from sqlalchemy.orm import Mapped,mapped_column
 from sqlalchemy import Integer, String, Text
-from models.Base import Base
+from models.base import Base
 
 
 class News(Base):

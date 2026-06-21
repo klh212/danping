@@ -3,7 +3,7 @@ from sqlalchemy import Index, Integer, String
 from sqlalchemy.dialects.mysql import TINYINT
 from sqlalchemy.orm import mapped_column, Mapped
 
-from models.Base import Base
+from models.base import Base
 
 
 class User(Base):

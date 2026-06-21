@@ -55,7 +55,7 @@ const goBack = () => {
 }
 
 const goToDetail = (id) => {
-    router.push(`/detail/${id}`)
+    router.push(`/browse/detail/${id}`)
 }
 
 const clearAll = async () => {
