@@ -40,6 +40,7 @@
 <script setup>
 import { getNewsDetail as getNewsDetailApi } from '@/api/news'
 import { checkFavorite, addFavorite, removeFavorite } from '@/api/favorite'
+import { addViewHistory } from '@/api/view_history'
 import { onMounted, ref } from 'vue'
 import { ElMessage } from 'element-plus'
 import { useRoute, useRouter } from 'vue-router'
@@ -100,9 +101,19 @@ const handleBack = () => {
   router.back()
 }
 
+const recordView = async () => {
+  try {
+    await addViewHistory(route.params.id)
+  } catch (error) {
+    // 未登录或添加浏览记录失败不影响页面展示
+    console.error('添加浏览记录失败', error)
+  }
+}
+
 onMounted(() => {
   getNewsDetail()
   checkFavoriteStatus()
+  recordView()
 })
 </script>
 
