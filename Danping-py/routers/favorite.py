@@ -18,6 +18,8 @@ async def check_favorite(
 ):
     """
     检查用户是否收藏了该新闻
+    :param user:
+    :param db:
     :param news_id: 资讯id
     :return: 收藏状态
     """
